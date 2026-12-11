@@ -269,7 +269,8 @@ public final class SlotMachine implements Nameable {
                 updateSign();
                 spins++;
             }
-        }.runTaskTimer(plugin, 5, 5);
+        }.runTaskTimer(plugin, plugin.getSettings().getSlotMachineSpinInterval(),
+                       plugin.getSettings().getSlotMachineSpinInterval());
     }
 
     private void endSpin(Material[] pattern) {

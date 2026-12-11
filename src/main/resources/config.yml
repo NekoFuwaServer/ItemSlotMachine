@@ -35,6 +35,9 @@ slot-machine:
   # The maximum amount of slot machines that can be used by a player at the same time
   # If this is set to a value lower than 1, it will be counted as infinite
   use-limit: 1
+
+  # The interval between reel rotations in ticks (20 ticks = 1 second)
+  spin-interval: 5
  
 # This section contains settings for the coin which is used for spins at a slot machine
 coin:

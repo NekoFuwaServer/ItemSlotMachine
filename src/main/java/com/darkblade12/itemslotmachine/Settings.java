@@ -12,11 +12,13 @@ public class Settings extends SettingsBase<ItemSlotMachine> {
     private static final String DEFAULT_SLOT_MACHINE_NAME_PATTERN = "design{0}";
     private static final Material DEFAULT_COIN_TYPE = Material.GOLD_NUGGET;
     private static final double DEFAULT_COIN_PRICE = 100.0;
+    private static final int DEFAULT_SLOT_MACHINE_SPIN_INTERVAL = 5;
     private boolean debugModeEnabled;
     private String languageTag;
     private String designNamePattern;
     private String slotMachineNamePattern;
     private int slotMachineUseLimit;
+    private int slotMachineSpinInterval;
     private boolean spaceCheckEnabled;
     private List<Material> spaceCheckIgnoredTypes;
     private Material coinType;
@@ -59,6 +61,13 @@ public class Settings extends SettingsBase<ItemSlotMachine> {
             designNamePattern = DEFAULT_SLOT_MACHINE_NAME_PATTERN;
         }
         slotMachineUseLimit = config.getInt(Setting.SLOT_MACHINE_USE_LIMIT.getPath(), 1);
+        slotMachineSpinInterval = config.getInt(Setting.SLOT_MACHINE_SPIN_INTERVAL.getPath(),
+                                                DEFAULT_SLOT_MACHINE_SPIN_INTERVAL);
+        if (slotMachineSpinInterval < 1) {
+            plugin.logWarning("The value of setting %s must be greater than 0! Default value will be used.",
+                              Setting.SLOT_MACHINE_SPIN_INTERVAL);
+            slotMachineSpinInterval = DEFAULT_SLOT_MACHINE_SPIN_INTERVAL;
+        }
 
         String coinTypeName = config.getString(Setting.COIN_TYPE.getPath(), DEFAULT_COIN_TYPE.getKey().getKey());
         assert coinTypeName != null;
@@ -103,6 +112,10 @@ public class Settings extends SettingsBase<ItemSlotMachine> {
 
     public int getSlotMachineUseLimit() {
         return slotMachineUseLimit;
+    }
+
+    public int getSlotMachineSpinInterval() {
+        return slotMachineSpinInterval;
     }
 
     public boolean isSpaceCheckEnabled() {

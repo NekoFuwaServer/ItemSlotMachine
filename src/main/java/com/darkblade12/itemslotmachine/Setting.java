@@ -10,6 +10,7 @@ public enum Setting {
     
     SLOT_MACHINE_NAME_PATTERN("slot-machine.name-pattern"),
     SLOT_MACHINE_USE_LIMIT("slot-machine.use-limit"),
+    SLOT_MACHINE_SPIN_INTERVAL("slot-machine.spin-interval"),
 
     COIN_TYPE("coin.type"),
     COIN_USE_COMMON_ITEM("coin.use-common-item"),

@@ -249,21 +249,25 @@ public final class SlotMachine implements Nameable {
                     stoppedAt = spins;
                 }
 
+                boolean allReelsStopped = true;
                 for (int i = 0; i < frames.length; i++) {
                     int remaining = stoppedAt == -1 ? 1 : stoppedAt + settings.reelDelay[i] - spins;
                     if (!stopped || remaining >= 0) {
+                        allReelsStopped = false;
                         Material symbol = remaining == 0 ? result[i] : generateSymbol();
                         frames[i].setItem(new ItemStack(symbol));
-                    } else if (i == frames.length - 1) {
-                        cancel();
-
-                        Material[] pattern = new Material[frames.length];
-                        for (int j = 0; j < frames.length; j++) {
-                            pattern[j] = frames[j].getItem().getType();
-                        }
-
-                        endSpin(pattern);
                     }
+                }
+
+                if (allReelsStopped) {
+                    cancel();
+
+                    Material[] pattern = new Material[frames.length];
+                    for (int j = 0; j < frames.length; j++) {
+                        pattern[j] = frames[j].getItem().getType();
+                    }
+
+                    endSpin(pattern);
                 }
 
                 updateSign();

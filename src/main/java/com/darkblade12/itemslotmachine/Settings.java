@@ -47,7 +47,7 @@ public class Settings extends SettingsBase<ItemSlotMachine> {
         for (String name : ignoredTypeNames) {
             Material material = Material.matchMaterial(name);
             if (material == null) {
-                plugin.logWarning("Invalid material name in setting %s.", Setting.DESIGN_SPACE_CHECK_IGNORED_TYPES);
+                plugin.logWarning("Invalid material name '%s' in setting %s.", name, Setting.DESIGN_SPACE_CHECK_IGNORED_TYPES);
                 continue;
             }
 

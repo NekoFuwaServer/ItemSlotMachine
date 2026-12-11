@@ -75,7 +75,16 @@ public final class ItemSlotMachine extends PluginBase {
             return false;
         }
 
-        return false;
+        try {
+            if (!loadTemplate()) {
+                return false;
+            }
+        } catch (Exception e) {
+            logException(e, "An error occurred while loading the template file!");
+            return false;
+        }
+
+        return true;
     }
 
     private boolean loadTemplate() {
